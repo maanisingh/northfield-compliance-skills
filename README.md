@@ -5,13 +5,14 @@
 [![Auth](https://img.shields.io/badge/Auth-None%20(Zero--Auth%20Read--Only)-16a34a)](https://northfieldsoftware.co.uk/mcp)
 [![Support](https://img.shields.io/badge/Support-support%40northfieldsoftware.co.uk-1e293b)](mailto:support@northfieldsoftware.co.uk)
 
-Official **NORTHFIELD SOFTWARE LTD** (`UK #17612178`) zero-auth **Streamable HTTP MCP server** (`https://northfieldsoftware.co.uk/mcp`), official `SKILL.md` agent playbooks, and interactive UK/EU regulatory & B2B FinOps calculators.
+Official **NORTHFIELD SOFTWARE LTD** (`UK #17612178`) zero-auth **Streamable HTTP MCP server** (`https://northfieldsoftware.co.uk/mcp`), official `SKILL.md` agent playbooks, citation-grade UK/EU regulatory & architecture guides, runnable Gist cookbooks, and interactive UK/EU regulatory & B2B FinOps calculators.
 
 - **Remote MCP Endpoint:** `https://northfieldsoftware.co.uk/mcp` (Protocol `2025-03-26` / `2025-06-18`, Streamable HTTP, `auth: none`, read-only)
 - **Well-Known Metadata:** [`/.well-known/mcp.json`](https://northfieldsoftware.co.uk/.well-known/mcp.json) · [`/.well-known/agent-card.json`](https://northfieldsoftware.co.uk/.well-known/agent-card.json) · [`/llms.txt`](https://northfieldsoftware.co.uk/llms.txt)
 - **Official MCP Registry ID:** `uk.co.northfieldsoftware/mcp`
 - **Glama Connector:** https://glama.ai/mcp/connectors/uk.co.northfieldsoftware/mcp
 - **Website & Tool Hub:** https://northfieldsoftware.co.uk · https://northfieldsoftware.co.uk/tools
+- **Trust Center & Agency Co-Delivery:** [Trust Center](https://northfieldsoftware.co.uk/trust-center.html) · [For Agencies & Partners](https://northfieldsoftware.co.uk/for-agencies.html)
 - **Support & Security Contact:** `support@northfieldsoftware.co.uk`
 
 ---
@@ -123,9 +124,37 @@ All **22 live read-only tools** (16 core compliance, benchmark & FinOps tools pl
 
 ---
 
+## Technical & Regulatory Authority Guides (`guides/*.md`)
+
+Citation-grade engineering architectures, empirical benchmark findings, and regulatory compliance deep dives:
+
+| # | Guide | Topic & Key Findings | Companion Calculators & Products |
+|---|---|---|---|
+| 1 | [**The 2027 UK & EU Storefront Compliance, Security & AI-Agent Readiness Benchmark**](guides/01-100k-uk-eu-storefront-compliance-and-ai-agent-benchmark-2027.md) | Empirical study of **100,015** UK & EU domains (`85,437` reachable across 24 shards): `70.3%` weak/missing DMARC, `73.9%` missing CSP, `62.3%` missing HSTS, `21.9%` `/llms.txt`, `10.1%` `/.well-known/mcp.json`. | [MCP & Apify Config Builder](https://northfieldsoftware.co.uk/calculators/apify-mcp-config-builder.html) · [100K Benchmark](https://northfieldsoftware.co.uk/benchmarks/uk-eu-storefront-compliance-2027) |
+| 2 | [**Automating Germany ZSVR LUCID XML & EU PPWR 40% Void-Space Compliance on Shopify**](guides/02-automating-germany-lucid-xml-and-eu-ppwr-40-percent-void-space-on-shopify.md) | Zero-PII webhook sanitization, 3D void-space math (`40%` guardrail vs. `50%` PPWR Art. 24 cap), 85th-percentile carton right-sizing, and 8-fraction ZSVR LUCID XML + SHA-256 export. | [Shopify PPWR Void-Space Grader](https://northfieldsoftware.co.uk/calculators/shopify-ppwr-void-space-grader.html) · [PackLedger](https://apps.shopify.com/packledger-5) |
+| 3 | [**Idempotent Double-Entry Stripe Affiliate & Commission Clawback Ledger on Cloudflare D1**](guides/03-double-entry-stripe-affiliate-commission-clawbacks-on-cloudflare-d1.md) | Append-only `BigInt` minor-unit ledger, composite `(merchant_account_id, idempotency_key)` uniqueness, out-of-order `pending_charge_adjustments` replay, and won-dispute reinstatement. | [Stripe Affiliate Clawback Calculator](https://northfieldsoftware.co.uk/calculators/stripe-affiliate-clawback-calculator.html) · [PartnerLedger](https://marketplace.stripe.com/apps/partnerledger) |
+| 4 | [**Selective 3D Secure 2.2 & Self-Funded Shipping Protection for Wix Stores**](guides/04-selective-3d-secure-2-2-and-self-funded-shipping-protection-for-wix-stores.md) | Native `@wix/ecom/service-plugins` pre-payment validation & `additionalFees` SPIs with bounded 2,000-key LRU velocity tracking, `2,200ms` timeout guard, and store-credit profit math. | [Wix Profit Protection Calculator](https://northfieldsoftware.co.uk/calculators/wix-profit-protection-calculator.html) · [OrderShield](https://www.wix.com/app-market/42eeef7b-398b-42ba-8af1-20b56e4cafe8) · [ClaimVault](https://www.wix.com/app-market/08cddf14-d95a-41c0-b86d-a9b29ce54362) |
+| 5 | [**Zero-Egress Runs-on-Atlassian Forge Architecture for DORA, EU CRA, NIS2 & ISO 27001:2022**](guides/05-zero-egress-runs-on-atlassian-forge-architecture-for-dora-cra-and-iso27001.md) | Architectural proof of `0` `permissions.external` & `0` `remotes` across 14 Jira/Confluence Vaults (`@forge/kvs` + Forge SQL `mysql`), SHA-256 `prevHash->entryHash`, and UTC statutory timers. | [Atlassian Zero-Egress CISO Matrix](https://northfieldsoftware.co.uk/calculators/atlassian-zero-egress-ciso-matrix.html) · [Zero-Egress Suite](https://northfieldsoftware.co.uk/solutions/atlassian-zero-egress-compliance-suite) |
+
+---
+
+## Public Runnable Gists & Quickstarts
+
+Zero-dependency runnable cookbooks (Python 3 stdlib, Node.js 20+ ESM, and valid JSON) wired directly to `https://northfieldsoftware.co.uk/mcp`:
+
+| # | Gist Cookbook | Runtime / Format | What It Runs & Target Funnel |
+|---|---|---|---|
+| 1 | [`eu-ppwr-lucid-xml-packaging-epr-quickstart.md`](https://gist.github.com/maanisingh/a192b9a1a1dc610fb54efd2ffcf67cf1) | Python 3 stdlib | 3D void-space audit, 8-fraction ZSVR LUCID XML + SHA-256 digest, and live `estimate_packaging_epr_compliance` MCP call ([PackLedger](https://apps.shopify.com/packledger-5) · [PPWR Grader](https://northfieldsoftware.co.uk/calculators/shopify-ppwr-void-space-grader.html)). |
+| 2 | [`stripe-double-entry-affiliate-clawback-webhook-pattern.md`](https://gist.github.com/maanisingh/05cac3edeb7c45ac84fb5f2517489642) | Node.js 20+ ESM | `BigInt` minor-unit commission math, out-of-order refund/dispute replay, Cloudflare D1 SQL schema, and live `search_northfield_catalog` MCP call ([PartnerLedger](https://marketplace.stripe.com/apps/partnerledger) · [Clawback Calculator](https://northfieldsoftware.co.uk/calculators/stripe-affiliate-clawback-calculator.html)). |
+| 3 | [`claude-code-cursor-uk-eu-compliance-mcp-config.json`](https://gist.github.com/maanisingh/fdc8c938a5243a0ae1613293d30eee7a) | Valid JSON (`mcpServers`) | Ready-to-paste `mcpServers` config combining `northfield-compliance` HTTP MCP (`22` tools) + `@apify/actors-mcp-server` (9 public Actors) + calculator links ([MCP Config Builder](https://northfieldsoftware.co.uk/calculators/apify-mcp-config-builder.html)). |
+| 4 | [`wix-selective-3ds2-checkout-fraud-spi-guide.md`](https://gist.github.com/maanisingh/4ac71cb51b5a5c0b711eb388d05f4abc) | Node.js 20+ ESM | Bounded 2,000-key LRU velocity guard, selective 3DS 2.2 rule engine, `withinSpiBudget` `1,200ms` timeout guard, and live `evaluate_checkout_fraud_3ds_strategy` MCP call ([OrderShield & ClaimVault](https://northfieldsoftware.co.uk/calculators/wix-profit-protection-calculator.html)). |
+| 5 | [`atlassian-forge-zero-egress-dora-cra-checklist.md`](https://gist.github.com/maanisingh/53bec4d0e77260abe925d46b168052c1) | Python 3 stdlib | Forge `manifest.yml` zero-egress auditor, DORA `4h/72h/30d` & CRA `24h/72h` UTC deadline calculator, and live `calculate_eu_cra_art14_deadlines` MCP call ([Atlassian CISO Matrix](https://northfieldsoftware.co.uk/calculators/atlassian-zero-egress-ciso-matrix.html)). |
+
+---
+
 ## Interactive Calculators & Graders (`https://northfieldsoftware.co.uk/calculators/*` & `/tools`)
 
-Zero-signup, client-side interactive calculators (no customer PII transmitted off your browser):
+All **9 standalone zero-signup, client-side interactive calculators** (no customer PII transmitted off your browser):
 
 | # | Calculator | Direct Links | Purpose & Ecosystem Funnel |
 |---|---|---|---|
@@ -133,13 +162,20 @@ Zero-signup, client-side interactive calculators (no customer PII transmitted of
 | 2 | **Stripe Affiliate GMV Tax & Clawback Calculator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/stripe-affiliate-clawback-calculator.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/stripe-affiliate-clawback-calculator) | Model SaaS affiliate GMV platform fees vs. automatic refund/dispute commission clawbacks (funnels to PartnerLedger). |
 | 3 | **CISO Zero-Egress Atlassian Matrix + DORA/CRA Estimator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/atlassian-zero-egress-ciso-matrix.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/dora-nis2-incident-deadline-calculator) | Evaluate Runs-on-Atlassian zero-egress Jira/Confluence compliance posture and DORA/EU CRA reporting SLAs. |
 | 4 | **Wix Store Chargeback, 3DS & Shipping Protection ROI Calculator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/wix-profit-protection-calculator.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/card-dispute-ratio-monitoring-calculator) | Quantify Visa VAMP/chargeback savings, selective 3DS 2.2 uplift & self-funded shipping protection margin (OrderShield & ClaimVault). |
-| 5 | **MCP & Apify Compliance Config Generator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/apify-mcp-config-builder.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/ai-agent-llms-mcp-readiness-checker) | Generate 1-click Claude Desktop, Cursor, Antigravity & n8n configs for Northfield's 28 Apify Actors and MCP server. |
+| 5 | **MCP & Apify Compliance Config Generator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/apify-mcp-config-builder.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/ai-agent-llms-mcp-readiness-checker) | Generate 1-click Claude Desktop, Cursor, Antigravity & n8n configs for Northfield's public Apify Actors and MCP server. |
 | 6 | **Visa CE 3.0 Readiness & Chargeback Threshold Calculator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/gorgias-visa-ce3-calculator.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/card-dispute-ratio-monitoring-calculator) | Check Visa Compelling Evidence 3.0 eligibility & dispute-ratio thresholds for DTC support teams (DisputeGuard AI Pro). |
 | 7 | **Zendesk Storage Overage vs. BYO Cloudflare R2 Calculator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/zendesk-r2-storage-savings-calculator.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools/zendesk-storage-finops-calculator) | Compare Zendesk attachment storage tier overages against zero-egress BYO Cloudflare R2 offloading (VaultFlow). |
 | 8 | **RevOps Pipeline Waterfall & Airtable Dedupe Estimator** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/revops-waterfall-dedupe-estimator.html) · [Hub Tool](https://northfieldsoftware.co.uk/tools) | Estimate CRM lead-routing SLA leakage and cross-table duplicate record exposure (Cadence & MergeSafe AI). |
 | 9 | **DebtThaw Snowball/Avalanche & AmpForge Conduit Preview** | [Calculator HTML](https://northfieldsoftware.co.uk/calculators/mobile-offline-preview-tools.html) · [Hub Tool](https://northfieldsoftware.co.uk/mobile) | Interactive offline-first amortization payoff comparison and NEC conduit fill preview for Android suites. |
 
 Browse the full 34-tool directory at **https://northfieldsoftware.co.uk/tools** and the 100,015-domain UK/EU empirical compliance dataset at **https://northfieldsoftware.co.uk/benchmarks/uk-eu-storefront-compliance-2027**.
+
+---
+
+## Trust Center & Agency Partner Resources
+
+- **Northfield Trust Center & Security Architecture:** https://northfieldsoftware.co.uk/trust-center.html — Zero-egress Runs-on-Atlassian data residency posture, SHA-256 hash-chained audit logs, zero-PII Shopify webhook sanitization, BYO Cloudflare R2 isolation, and subprocessor/DPA disclosures.
+- **Agency & Solution Partner Co-Delivery Program:** https://northfieldsoftware.co.uk/for-agencies.html — Partner sandboxes, embeddable client calculators, Shopify Plus / Stripe / Atlassian / Gorgias / Zendesk / RevOps co-delivery briefs, and priority technical escalation (`hello@northfieldsoftware.co.uk`).
 
 ---
 
