@@ -72,18 +72,35 @@ Or commit `.mcp.json` at your repository root:
 - **Transport:** `Streamable HTTP`
 - **Authentication:** `None` (no API key, OAuth, or login wall required; all tools are read-only)
 
-For stdio-only desktop clients (via `mcp-remote`):
+### Claude Desktop & Stdio MCP Clients (Zero-Install `npx` Bridge)
+
+Run the zero-dependency stdio-to-HTTP JSON-RPC 2.0 wrapper (`bin/northfield-mcp.mjs`) directly with `npx` — no global install or `mcp-remote` package required:
+
+```bash
+npx -y github:maanisingh/northfield-compliance-skills
+```
+
+Add to **Claude Desktop** (`claude_desktop_config.json`) or any local stdio MCP harness:
 
 ```json
 {
   "mcpServers": {
     "northfield-compliance": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://northfieldsoftware.co.uk/mcp"]
+      "args": ["-y", "github:maanisingh/northfield-compliance-skills"]
     }
   }
 }
 ```
+
+Or build and run the included `Dockerfile` (`glama.json` verified):
+
+```bash
+docker build -t northfield-compliance-mcp .
+docker run -i --rm northfield-compliance-mcp
+```
+
+*(Set `NORTHFIELD_MCP_URL` to override the default `https://northfieldsoftware.co.uk/mcp` endpoint if needed.)*
 
 ### Install Official `SKILL.md` Playbooks (`skills.sh`)
 

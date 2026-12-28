@@ -1,0 +1,8 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "maanisingh"
+  ],
+  "contact": "support@northfieldsoftware.co.uk",
+  "homepage": "https://northfieldsoftware.co.uk/mcp"
+}
