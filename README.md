@@ -4,6 +4,8 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-uk.co.northfieldsoftware%2Fmcp-0ea5e9)](https://registry.modelcontextprotocol.io/v0.1/servers?search=northfieldsoftware)
 [![Auth](https://img.shields.io/badge/Auth-None%20(Zero--Auth%20Read--Only)-16a34a)](https://northfieldsoftware.co.uk/mcp)
 [![Support](https://img.shields.io/badge/Support-support%40northfieldsoftware.co.uk-1e293b)](mailto:support@northfieldsoftware.co.uk)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-maanisingh-northfield-compliance-skills-a8b3a6eb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-maanisingh-northfield-compliance-skills-a8b3a6eb)
+
 
 Official **NORTHFIELD SOFTWARE LTD** (`UK #17612178`) zero-auth **Streamable HTTP MCP server** (`https://northfieldsoftware.co.uk/mcp`), official `SKILL.md` agent playbooks, citation-grade UK/EU regulatory & architecture guides, runnable Gist cookbooks, and interactive UK/EU regulatory & B2B FinOps calculators.
 
