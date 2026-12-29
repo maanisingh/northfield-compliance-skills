@@ -1,0 +1,78 @@
+name: "Northfield Storefront & Packaging Compliance Gate"
+description: "Audit UK/EU storefront HTTPS, DMARC/SPF, WCAG 2.2 alt-text, AI agent (/llms.txt, mcp.json) & EU PPWR / DEFRA Packaging EPR in CI."
+author: "NORTHFIELD SOFTWARE LTD"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  mode:
+    description: "Audit mode: 'grade' (live domain HTTPS/DNS/WCAG/AI audit) or 'epr' (UK DEFRA / DE LUCID / EU PPWR packaging estimator)"
+    required: false
+    default: "grade"
+  domain:
+    description: "Public storefront domain to grade when mode is 'grade' (e.g. myshop.co.uk)"
+    required: false
+    default: ""
+  fail-under:
+    description: "Minimum 0-100 compliance score required to pass CI when mode is 'grade' (0 = advisory)"
+    required: false
+    default: "0"
+  monthly-orders:
+    description: "Monthly parcel volume when mode is 'epr'"
+    required: false
+    default: "4500"
+  cardboard-grams:
+    description: "Paper/cardboard grams per parcel when mode is 'epr'"
+    required: false
+    default: "140"
+  plastic-grams:
+    description: "Flexible plastic grams per parcel when mode is 'epr'"
+    required: false
+    default: "22"
+  void-space-pct:
+    description: "Box empty void-space percentage (0-95; EU PPWR Art. 24 cap is 50%)"
+    required: false
+    default: "40"
+
+outputs:
+  score:
+    description: "0-100 storefront compliance score (grade mode)"
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: "Letter grade A-F (grade mode)"
+    value: ${{ steps.audit.outputs.grade }}
+  status:
+    description: "EPR void-space status (epr mode)"
+    value: ${{ steps.audit.outputs.status }}
+  install-url:
+    description: "Recommended live Northfield app remediation URL"
+    value: ${{ steps.audit.outputs.install-url }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Northfield Storefront or Packaging EPR Audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_DOMAIN: ${{ inputs.domain }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_ORDERS: ${{ inputs.monthly-orders }}
+        INPUT_CARDBOARD: ${{ inputs.cardboard-grams }}
+        INPUT_PLASTIC: ${{ inputs.plastic-grams }}
+        INPUT_VOID: ${{ inputs.void-space-pct }}
+      run: |
+        if [ "$INPUT_MODE" = "epr" ]; then
+          node "${{ github.action_path }}/bin/northfield-mcp.mjs" epr \
+            --orders "$INPUT_ORDERS" \
+            --cardboard-g "$INPUT_CARDBOARD" \
+            --plastic-g "$INPUT_PLASTIC" \
+            --void-pct "$INPUT_VOID" \
+            --source gh-action
+        else
+          node "${{ github.action_path }}/bin/northfield-mcp.mjs" grade "$INPUT_DOMAIN" \
+            --fail-under "$INPUT_FAIL_UNDER" \
+            --source gh-action
+        fi

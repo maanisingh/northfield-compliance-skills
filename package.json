@@ -1,13 +1,14 @@
 {
   "name": "northfield-compliance-skills",
-  "version": "1.3.0",
-  "description": "Zero-dependency npx stdio-to-HTTP MCP wrapper and official UK/EU/US compliance & FinOps agent skills for https://northfieldsoftware.co.uk/mcp (NORTHFIELD SOFTWARE LTD)",
+  "version": "2.0.0",
+  "description": "Zero-dependency UK/EU storefront compliance & EU PPWR Packaging EPR GitHub Action, npx CLI, stdio-to-HTTP MCP bridge, and agent skills for https://northfieldsoftware.co.uk/mcp",
   "type": "module",
   "bin": {
     "northfield-compliance-skills": "./bin/northfield-mcp.mjs",
     "northfield-mcp": "./bin/northfield-mcp.mjs"
   },
   "files": [
+    "action.yml",
     "bin/",
     "skills/",
     "guides/",
@@ -17,7 +18,8 @@
     "README.md"
   ],
   "scripts": {
-    "start": "node ./bin/northfield-mcp.mjs"
+    "start": "node ./bin/northfield-mcp.mjs",
+    "test": "node --test tests/cli.test.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -25,11 +27,16 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "stdio-proxy",
+    "github-actions",
     "compliance",
+    "shopify",
+    "stripe",
+    "wix",
     "uk",
     "eu",
     "ppwr",
+    "epr",
+    "wcag",
     "dora",
     "pci-dss",
     "soc2",
