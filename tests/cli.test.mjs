@@ -188,3 +188,56 @@ test("stdio MCP bridge forwards JSON-RPC initialize with User-Agent northfield-c
   const parsed = JSON.parse(io.getOut().trim());
   assert.equal(parsed.result.serverInfo.version, "2.0.0");
 });
+
+test("rejects non-numeric, boolean, or out-of-range --fail-under and epr numeric flags instead of silently passing", async () => {
+  for (const badArgs of [
+    ["grade", "example.co.uk", "--fail-under", "abc"],
+    ["grade", "example.co.uk", "--fail-under"],
+    ["grade", "example.co.uk", "--fail-under", "120"],
+    ["epr", "--orders"],
+    ["epr", "--orders", "4500", "--void-pct", "abc"],
+  ]) {
+    const io = createIoCapture();
+    const code = await runCli(badArgs, {
+      ...io,
+      env: {},
+      fetchImpl: async () => new Response("{}", { status: 200 }),
+    });
+    assert.equal(code, 1, `expected exit 1 for ${badArgs.join(" ")}`);
+  }
+
+  // Empty --void-pct "" (as from empty GitHub Action input) must be treated as omitted, NOT coerced to 0% PASS
+  const ioEmptyVoid = createIoCapture();
+  const codeEmpty = await runCli(["epr", "--orders", "4500", "--void-pct", ""], {
+    ...ioEmptyVoid,
+    env: {},
+    fetchImpl: async (_url, init) => {
+      const body = JSON.parse(init.body);
+      assert.equal(body.params.arguments.voidSpacePct, undefined);
+      return new Response(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          id: body.id,
+          result: { structuredContent: { annualOrders: 54000, annualEuTonnes: 3.12 } },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    },
+  });
+  assert.equal(codeEmpty, 0);
+  assert.match(ioEmptyVoid.getOut(), /Not specified/);
+});
+
+test("isDirectCliInvocation resolves POSIX npx bin symlinks to real script path", async () => {
+  const mod = await import("../bin/northfield-mcp.mjs");
+  assert.equal(typeof mod.isDirectCliInvocation, "function");
+  const fakeImportMetaUrl = "file:///opt/pkg/bin/northfield-mcp.mjs";
+  const fakeSymlinkArgv1 = "/opt/pkg/node_modules/.bin/northfield-mcp";
+  const matched = mod.isDirectCliInvocation(
+    fakeSymlinkArgv1,
+    fakeImportMetaUrl,
+    (p) => (p === fakeSymlinkArgv1 ? "/opt/pkg/bin/northfield-mcp.mjs" : p),
+    () => "/opt/pkg/bin/northfield-mcp.mjs"
+  );
+  assert.equal(matched, true);
+});

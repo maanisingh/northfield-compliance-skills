@@ -74,6 +74,27 @@ function parseFlags(args) {
   return { positionals, flags };
 }
 
+function parseNumericFlag(raw, flagName, { min = -Infinity, max = Infinity, required = false, defaultValue = undefined } = {}) {
+  if (raw === undefined || raw === "") {
+    if (required) {
+      return { error: `Error: --${flagName} is required (number between ${min} and ${max}).\n` };
+    }
+    return { value: defaultValue };
+  }
+  if (typeof raw === "boolean") {
+    return { error: `Error: --${flagName} requires a numeric value.\n` };
+  }
+  const str = String(raw).trim();
+  if (!/^-?\d+(?:\.\d+)?$/.test(str)) {
+    return { error: `Error: invalid numeric value '${raw}' for --${flagName}.\n` };
+  }
+  const num = Number(str);
+  if (!Number.isFinite(num) || num < min || num > max) {
+    return { error: `Error: --${flagName} must be a number between ${min} and ${max} (got ${raw}).\n` };
+  }
+  return { value: num };
+}
+
 function renderHelp(endpoint) {
   return (
     `northfield-mcp v${VERSION}\n` +
@@ -97,10 +118,21 @@ function renderHelp(endpoint) {
 
 async function handleGradeCommand(positionals, flags, { stdout, stderr, fetchImpl, env }) {
   const domain = (positionals[0] || flags.domain || "").toString().trim();
-  if (!domain) {
+  if (!domain || flags.domain === true) {
     stderr.write("Error: missing target domain. Usage: northfield-mcp grade <domain> [--fail-under 75]\n");
     return 1;
   }
+
+  const failUnderParsed = parseNumericFlag(flags["fail-under"], "fail-under", {
+    min: 0,
+    max: 100,
+    defaultValue: 0,
+  });
+  if (failUnderParsed.error) {
+    stderr.write(failUnderParsed.error);
+    return 1;
+  }
+  const failUnder = failUnderParsed.value;
 
   const src = normalizeSource(flags.source || (env?.GITHUB_ACTIONS === "true" ? "gh-action" : "cli"));
   const uaPrefix = src === "gh-action" ? "northfield-gh-action" : "northfield-cli";
@@ -136,7 +168,6 @@ async function handleGradeCommand(positionals, flags, { stdout, stderr, fetchImp
 
   const score = Number(data.overallScore ?? 0);
   const grade = String(data.grade || "N/A");
-  const failUnder = Number(flags["fail-under"] ?? 0);
   const platforms = Array.isArray(data.platforms) && data.platforms.length > 0 ? data.platforms.join(", ") : "Custom / Generic Web";
 
   const liveApps =
@@ -205,10 +236,29 @@ async function handleGradeCommand(positionals, flags, { stdout, stderr, fetchImp
 }
 
 async function handleEprCommand(flags, { stdout, stderr, fetchImpl, env }) {
-  const monthlyOrders = Number(flags.orders ?? flags["monthly-orders"]);
-  if (!Number.isFinite(monthlyOrders) || monthlyOrders <= 0) {
+  const ordersParsed = parseNumericFlag(flags.orders ?? flags["monthly-orders"], "orders", {
+    min: 0.0001,
+    max: 1e9,
+    required: true,
+  });
+  if (ordersParsed.error) {
     stderr.write("Error: --orders <monthly_parcel_count> is required (positive number).\n");
     return 1;
+  }
+  const monthlyOrders = ordersParsed.value;
+
+  const cardboardParsed = parseNumericFlag(flags["cardboard-g"], "cardboard-g", { min: 0, max: 1e6, defaultValue: 140 });
+  const plasticParsed = parseNumericFlag(flags["plastic-g"], "plastic-g", { min: 0, max: 1e6, defaultValue: 22 });
+  const glassParsed = parseNumericFlag(flags["glass-g"], "glass-g", { min: 0, max: 1e6 });
+  const metalParsed = parseNumericFlag(flags["metal-g"], "metal-g", { min: 0, max: 1e6 });
+  const shareParsed = parseNumericFlag(flags["eu-uk-share"], "eu-uk-share", { min: 0, max: 100 });
+  const voidParsed = parseNumericFlag(flags["void-pct"], "void-pct", { min: 0, max: 100 });
+
+  for (const p of [cardboardParsed, plasticParsed, glassParsed, metalParsed, shareParsed, voidParsed]) {
+    if (p.error) {
+      stderr.write(p.error);
+      return 1;
+    }
   }
 
   const src = normalizeSource(flags.source || (env?.GITHUB_ACTIONS === "true" ? "gh-action" : "cli"));
@@ -218,12 +268,12 @@ async function handleEprCommand(flags, { stdout, stderr, fetchImpl, env }) {
 
   const args = {
     monthlyOrders,
-    paperGramsPerOrder: Number(flags["cardboard-g"] ?? 140),
-    flexiblePlasticGramsPerOrder: Number(flags["plastic-g"] ?? 22),
-    ...(flags["glass-g"] !== undefined ? { glassGramsPerOrder: Number(flags["glass-g"]) } : {}),
-    ...(flags["metal-g"] !== undefined ? { aluminumGramsPerOrder: Number(flags["metal-g"]) } : {}),
-    ...(flags["eu-uk-share"] !== undefined ? { euOrderSharePct: Number(flags["eu-uk-share"]) } : {}),
-    ...(flags["void-pct"] !== undefined ? { voidSpacePct: Number(flags["void-pct"]) } : {}),
+    paperGramsPerOrder: cardboardParsed.value,
+    flexiblePlasticGramsPerOrder: plasticParsed.value,
+    ...(glassParsed.value !== undefined ? { glassGramsPerOrder: glassParsed.value } : {}),
+    ...(metalParsed.value !== undefined ? { aluminumGramsPerOrder: metalParsed.value } : {}),
+    ...(shareParsed.value !== undefined ? { euOrderSharePct: shareParsed.value } : {}),
+    ...(voidParsed.value !== undefined ? { voidSpacePct: voidParsed.value } : {}),
   };
 
   let res;
@@ -487,12 +537,29 @@ export async function runCli(
   return 0;
 }
 
-const isDirectEntry =
-  process.argv[1] &&
-  path.resolve(process.argv[1]).toLowerCase() ===
-    path.resolve(fileURLToPath(import.meta.url)).toLowerCase();
+function safeRealpath(targetPath, realpathFn = fs.realpathSync) {
+  try {
+    return realpathFn(targetPath);
+  } catch {
+    return path.resolve(targetPath);
+  }
+}
 
-if (isDirectEntry) {
+export function isDirectCliInvocation(
+  argv1 = process.argv[1],
+  metaUrl = import.meta.url,
+  realpathFn = fs.realpathSync,
+  urlToPathFn = fileURLToPath
+) {
+  if (!argv1) return false;
+  const resolvedArg = safeRealpath(argv1, realpathFn).replace(/\\/g, "/");
+  const resolvedMeta = safeRealpath(urlToPathFn(metaUrl), realpathFn).replace(/\\/g, "/");
+  return process.platform === "win32"
+    ? resolvedArg.toLowerCase() === resolvedMeta.toLowerCase()
+    : resolvedArg === resolvedMeta;
+}
+
+if (isDirectCliInvocation()) {
   process.stdout.on("error", (err) => {
     if (err && err.code === "EPIPE") process.exit(0);
     process.stderr.write(`[northfield-mcp] stdout error: ${err?.message || err}\n`);
